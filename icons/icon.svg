@@ -1,0 +1,18 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Rounded Background Container -->
+    <rect width="128" height="128" rx="28" fill="#1A1A2E"/>
+    
+    <!-- The Chart-P Stem (Bullish Candle) -->
+    <!-- Wick -->
+    <line x1="44" y1="28" x2="44" y2="100" stroke="#4ECCA3" stroke-width="4" stroke-linecap="round"/>
+    <!-- Body -->
+    <rect x="36" y="44" width="16" height="48" rx="4" fill="#4ECCA3"/>
+    
+    <!-- The P Loop -->
+    <path d="M52 44C80 44 96 52 96 68C96 84 80 92 52 92" stroke="white" stroke-width="12" stroke-linecap="round"/>
+    
+    <!-- Accent Sparkle (Optional - represents "Insight") -->
+    <circle cx="86" cy="56" r="4" fill="#4ECCA3">
+        <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite" />
+    </circle>
+</svg>

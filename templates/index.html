@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Simple Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --bg:#0f1724;
+        --card:#0b1320;
+        --accent:#7c5cff;
+        --muted:#94a3b8;
+        --glass: rgba(255,255,255,0.03);
+      }
+      *{box-sizing:border-box}
+      body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#071027 0%, #0f1724 100%);color:#e6eef8;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+      .container{width:100%;max-width:920px;display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:start}
+      .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:1.25rem;box-shadow:0 6px 30px rgba(2,6,23,0.6);}
+      .left{padding:1rem}
+      h1{margin:0 0 .5rem;font-weight:700}
+      .display{background:var(--glass);padding:1rem;border-radius:10px;color:var(--accent);font-weight:600;font-size:1.25rem;min-height:3.2rem;display:flex;align-items:center;justify-content:space-between}
+      .expr{flex:1;color:#dbeafe;margin-right:1rem;overflow:auto}
+      .result{color:#e6eef8;font-size:1.1rem}
+      .keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:1rem}
+      .key{background:#0b213a;border-radius:10px;padding:14px;font-size:1.05rem;text-align:center;cursor:pointer;color:#cfe8ff;border:1px solid rgba(255,255,255,0.03);box-shadow:inset 0 -3px 0 rgba(0,0,0,0.2);transition:transform .08s ease, background .12s}
+      .key:active{transform:translateY(2px)}
+      .key.op{background:linear-gradient(90deg,var(--accent),#5dd0ff);color:#021028;font-weight:600}
+      .controls{display:flex;gap:.5rem;margin-top:1rem}
+      .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:.6rem .8rem;border-radius:8px;color:var(--muted);cursor:pointer}
+      .right{padding:1rem}
+      .history{max-height:420px;overflow:auto;padding:.5rem;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));}
+      .history-item{padding:.5rem;border-bottom:1px solid rgba(255,255,255,0.02);display:flex;justify-content:space-between;color:var(--muted);font-size:.95rem}
+      .history-item strong{color:#e6eef8}
+      @media (max-width:880px){.container{grid-template-columns:1fr;}.right{order:-1}}
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card left">
+        <h1>Calculator</h1>
+        <div class="display" role="status">
+          <div id="exprView" class="expr">Type expression or use keypad</div>
+          <div id="resultView" class="result">—</div>
+        </div>
+
+        <div class="keypad" aria-hidden="false">
+          <div class="key" data-val="7">7</div>
+          <div class="key" data-val="8">8</div>
+          <div class="key" data-val="9">9</div>
+          <div class="key op" data-val="/">÷</div>
+
+          <div class="key" data-val="4">4</div>
+          <div class="key" data-val="5">5</div>
+          <div class="key" data-val="6">6</div>
+          <div class="key op" data-val="*">×</div>
+
+          <div class="key" data-val="1">1</div>
+          <div class="key" data-val="2">2</div>
+          <div class="key" data-val="3">3</div>
+          <div class="key op" data-val="-">−</div>
+
+          <div class="key" data-val="0">0</div>
+          <div class="key" data-val=".">.</div>
+          <div class="key" data-val="**">^</div>
+          <div class="key op" data-val="+">+</div>
+        </div>
+
+        <div class="controls">
+          <button id="clear" class="btn">Clear</button>
+          <button id="back" class="btn">Back</button>
+          <button id="evalBtn" class="btn" style="border-color:transparent;background:linear-gradient(90deg,var(--accent),#5dd0ff);color:#021028">Evaluate</button>
+        </div>
+      </div>
+
+      <div class="card right">
+        <h2 style="margin-top:0">History</h2>
+        <div id="history" class="history">
+          <div class="history-item">No history yet</div>
+        </div>
+        <div style="margin-top:1rem;color:var(--muted);font-size:.9rem">Tips: use functions like <strong>sqrt(16)</strong> or constants <strong>pi</strong>, <strong>e</strong>.</div>
+      </div>
+    </div>
+
+    <script>
+      const exprView = document.getElementById('exprView');
+      const resultView = document.getElementById('resultView');
+      const historyEl = document.getElementById('history');
+      const keys = document.querySelectorAll('.key');
+      const evalBtn = document.getElementById('evalBtn');
+      const clearBtn = document.getElementById('clear');
+      const backBtn = document.getElementById('back');
+
+      let expr = '';
+
+      function render() {
+        exprView.textContent = expr || 'Type expression or use keypad';
+      }
+
+      keys.forEach(k=>k.addEventListener('click', ()=>{
+        const v = k.getAttribute('data-val');
+        expr += v;
+        render();
+      }));
+
+      clearBtn.addEventListener('click', ()=>{ expr=''; resultView.textContent='—'; render(); });
+      backBtn.addEventListener('click', ()=>{ expr = expr.slice(0,-1); render(); });
+
+      async function evaluateExpression(){
+        if (!expr.trim()) return;
+        resultView.textContent = '…';
+        try{
+          const res = await fetch('/eval', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expr})});
+          const data = await res.json();
+          if (res.ok){
+            resultView.textContent = data.result;
+            prependHistory(expr, data.result);
+          } else {
+            resultView.textContent = 'Error: ' + data.error;
+          }
+        }catch(err){
+          resultView.textContent = 'Network error';
+        }
+      }
+
+      function prependHistory(e,r){
+        const el = document.createElement('div');
+        el.className = 'history-item';
+        el.innerHTML = `<span>${escapeHtml(e)}</span><strong>${escapeHtml(String(r))}</strong>`;
+        if (historyEl.firstChild && historyEl.firstChild.textContent === 'No history yet') historyEl.innerHTML='';
+        historyEl.insertBefore(el, historyEl.firstChild);
+      }
+
+      function escapeHtml(s){ return s.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+      evalBtn.addEventListener('click', evaluateExpression);
+
+      // keyboard support for typing expressions
+      window.addEventListener('keydown', (e)=>{
+        if (e.key === 'Enter') { evaluateExpression(); e.preventDefault(); }
+        else if (e.key === 'Backspace') { expr = expr.slice(0,-1); render(); }
+        else if (e.key.length === 1) { const allowed = '0123456789+-*/().e^'; if (allowed.includes(e.key)) { expr += (e.key==='^'? '**': e.key); render(); } }
+      });
+
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 320px;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #1a1a2e;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 0;
+      color: #4ecca3;
+      text-align: center;
+      text-shadow: 0 0 10px rgba(78, 204, 163, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Input Group */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #a2a2d0;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #4ecca3;
+      background: #16213e;
+      color: white;
+      font-size: 13px;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    input:focus {
+      border-color: #6c5ce7;
+      box-shadow: 0 0 8px rgba(108, 92, 231, 0.3);
+    }
+
+    /* Buttons */
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      transition: transform 0.1s, opacity 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .btn-subtitle {
+      font-size: 10px;
+      font-weight: normal;
+      opacity: 0.8;
+    }
+
+    /* Single Shot - Ambient Amber */
+    #singleShotBtn {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2);
+    }
+
+    /* Section Divider */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .section-label {
+      font-size: 10px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    /* Days Input Row (inside loop section) */
+    .days-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(108, 92, 231, 0.1);
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px dashed rgba(108, 92, 231, 0.3);
+    }
+
+    .days-row label {
+      flex: 1;
+      margin: 0;
+      color: #a2a2d0;
+    }
+
+    .days-row input {
+      width: 60px;
+      text-align: center;
+      border-color: #6c5ce7;
+    }
+
+    /* Loop Buttons */
+    .loop-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Spoiler Shot - Indigo */
+    #singleShotSpoilerBtn {
+      background: linear-gradient(135deg, #6c5ce7 0%, #5849be 100%);
+      box-shadow: 0 4px 15px rgba(108, 92, 231, 0.2);
+    }
+
+    /* EOD + Morning - Teal */
+    #eodMorningBtn {
+      background: linear-gradient(135deg, #4ecca3 0%, #3dbb93 100%);
+      box-shadow: 0 4px 15px rgba(78, 204, 163, 0.2);
+      color: #1a1a2e;
+    }
+
+    #eodMorningBtn .btn-subtitle {
+      color: #1a1a2e;
+      opacity: 0.7;
+    }
+
+    /* Full Day Replay - Coral */
+    #fullDayReplayBtn {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.2);
+    }
+
+    /* Status Bar */
+    #status {
+      font-size: 11px;
+      color: #666;
+      text-align: center;
+      margin-top: 5px;
+      min-height: 15px;
+    }
+
+    /* Greek Checkboxes */
+    .greek-checkboxes {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #e0e0e0;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      accent-color: #4ecca3;
+    }
+
+    .checkbox-label span {
+      user-select: none;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>🐳 Periscope Bot</h2>
+
+  <!-- Folder Name -->
+  <div class="input-group">
+    <label for="folderName">Folder Name</label>
+    <input type="text" id="folderName" value="Gex_Strategy" placeholder="Output folder name">
+  </div>
+
+  <!-- Greek Selection -->
+  <div class="input-group">
+    <label>Greeks to Capture</label>
+    <div class="greek-checkboxes">
+      <label class="checkbox-label">
+        <input type="checkbox" id="greekGamma" value="Gamma" checked>
+        <span>Gamma</span>
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="greekVanna" value="Vanna">
+        <span>Vanna</span>
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="greekCharm" value="Charm">
+        <span>Charm</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Single Shot (Independent) -->
+  <button id="singleShotBtn">
+    📸 Single Shot
+    <span class="btn-subtitle">Capture Selected Greeks</span>
+  </button>
+
+  <!-- Section Divider -->
+  <div class="section-divider">
+    <span class="section-label">Multi-Day Loops</span>
+  </div>
+
+  <!-- Days Input (Applies to all loop buttons below) -->
+  <div class="days-row">
+    <label for="days">Days to Loop:</label>
+    <input type="number" id="days" value="1" min="1" max="30">
+  </div>
+
+  <!-- Loop Buttons -->
+  <div class="loop-buttons">
+    <button id="singleShotSpoilerBtn">
+      🙈 Anti-Spoiler Shot
+      <span class="btn-subtitle">1 shot/day • Your Time Selection</span>
+    </button>
+
+    <button id="eodMorningBtn">
+      📊 EOD + Morning
+      <span class="btn-subtitle">2 shots/day • EOD + 10AM</span>
+    </button>
+
+    <button id="fullDayReplayBtn">
+      🎬 Full Day Replay
+      <span class="btn-subtitle">Every 10 min • ~40 shots/day</span>
+    </button>
+
+    <button id="stopBtn"
+      style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); box-shadow: 0 4px 15px rgba(231, 76, 60, 0.2); margin-top: 10px;">
+      🛑 Stop Loop
+      <span class="btn-subtitle">Cancel Running Operation</span>
+    </button>
+  </div>
+
+  <div id="status">Ready</div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
